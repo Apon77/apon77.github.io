@@ -139,8 +139,8 @@
 
         <!-- Add Bookmark Form (Visible ONLY to logged-in user) -->
         <div id="adminAddBox" class="add-box hidden">
-          <input type="text" id="titleInput" placeholder="Title (optional - auto-fetched)" />
           <input type="url" id="urlInput" placeholder="URL (https://...)" />
+          <input type="text" id="titleInput" placeholder="Title (optional - auto-fetched)" />
           <input type="text" id="folderInput" list="folderSuggestions" placeholder="Folder (e.g. Dev)" />
           <input type="text" id="tagsInput" placeholder="Tags (comma-separated, e.g. ai, docs)" />
           <datalist id="folderSuggestions"></datalist>
@@ -190,8 +190,8 @@
     <div class="modal">
       <h3 style="margin:0; font-size:16px;">Edit Bookmark</h3>
       <input type="hidden" id="editIdInput" />
-      <input type="text" id="editTitleInput" placeholder="Title (optional - auto-fetched)" />
       <input type="url" id="editUrlInput" placeholder="URL (https://...)" />
+      <input type="text" id="editTitleInput" placeholder="Title (optional - auto-fetched)" />
       <input type="text" id="editFolderInput" list="folderSuggestions" placeholder="Folder" />
       <input type="text" id="editTagsInput" placeholder="Tags (comma-separated)" />
       <div class="modal-actions">
