@@ -149,6 +149,12 @@
 
         @keyframes pulse-slow { 0%, 100% { opacity: 0.4; } 50% { opacity: 0.75; } }
         .animate-pulse-slow { animation: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+
+        body.compact header { margin-bottom: 2.5rem; }
+        body.compact #projects-grid { gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+        body.compact .project-card { padding: 1rem; border-radius: 1rem; }
+        body.compact .project-card h3 { font-size: 1rem; margin-bottom: 0.5rem; }
+        body.compact footer { margin-top: 3rem; }
     </style>
 </head>
 <body class="min-h-screen">
@@ -159,10 +165,14 @@
     <div class="container mx-auto px-6 py-8 max-w-5xl relative z-10">
 
         <!-- Theme Switcher Bar -->
-        <nav class="flex justify-end mb-8">
+        <nav class="flex justify-end gap-2.5 mb-8">
             <button id="theme-toggle" class="glass px-4 py-2 rounded-2xl flex items-center gap-2.5 text-sm font-medium hover:scale-105 active:scale-95 transition cursor-pointer" title="Click to switch theme">
                 <span id="theme-icon" class="text-base">🌙</span>
                 <span id="theme-label">Midnight</span>
+            </button>
+            <button id="layout-toggle" class="glass px-4 py-2 rounded-2xl flex items-center gap-2 text-sm font-medium hover:scale-105 active:scale-95 transition cursor-pointer">
+                <span id="layout-icon">⊞</span>
+                <span id="layout-label">Normal</span>
             </button>
         </nav>
 
@@ -173,7 +183,7 @@
             <p class="theme-text-secondary text-lg">A collection of my web applications and experiments.</p>
         </header>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
             <div class="glass p-6 rounded-3xl project-card group">
                 <span class="text-xs font-bold text-blue-500 mb-2 block uppercase tracking-widest">Project 01</span>
@@ -286,6 +296,16 @@
             currentIndex = (currentIndex + 1) % themes.length;
             applyTheme(currentIndex);
         });
+
+        const layoutBtn = document.getElementById('layout-toggle');
+        const setCompact = (on) => {
+            document.body.classList.toggle('compact', on);
+            document.getElementById('layout-icon').textContent = on ? '▦' : '⊞';
+            document.getElementById('layout-label').textContent = on ? 'Compact' : 'Normal';
+            localStorage.setItem('compact-view', on ? '1' : '0');
+        };
+        setCompact(localStorage.getItem('compact-view') === '1');
+        layoutBtn.addEventListener('click', () => setCompact(!document.body.classList.contains('compact')));
     </script>
 </body>
 </html>
